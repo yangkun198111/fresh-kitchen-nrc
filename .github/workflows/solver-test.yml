@@ -15,7 +15,7 @@ jobs:
         run: |
           actual=$(git hash-object 'nrc_recipe_solver.py')
           echo "nrc_recipe_solver.py $actual"
-          test "$actual" = "71d50687ae27144801ec79f68aa24a3053fb1004"
+          test "$actual" = "f8bec00183af27a6fb2cb9c6eb9327b63c8cdc53"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
           test "$actual" = "a41179de1d4568daaf17997df68b6d758ce60457"
@@ -47,6 +47,13 @@ jobs:
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
               print(stage, "KAL selected", [i for i in result.get("items",[]) if "KAL" in str(i)],flush=True)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
+              audit=result["audit_1000kcal"]
+              assert result["is_compliant"] == audit["is_fully_compliant"]
+              for k,v in standards.items():
+                  density=audit["nutrient_density_per_1000kcal"].get(k,0)
+                  if result["is_compliant"]:
+                      assert v["ra_min"] is None or density >= v["ra_min"]-1e-7
+                      assert v["sul_max"] is None or density <= v["sul_max"]+1e-7
               if stage == "PUPPY":
                   print("DIAG status",result["status"],flush=True)
                   keys=["calcium_mg","phosphorus_mg","zinc_mg","vit_d_ug"]
@@ -94,6 +101,18 @@ jobs:
                   print("NEWAPP response",factor,response,flush=True)
               except HTTPException as e:
                   print("NEWAPP error",factor,e.status_code,e.detail,flush=True)
+          from copy import deepcopy
+          bad=deepcopy(pool)
+          for ing in bad:
+              ing["nutrients"]["calcium_mg"]=0
+          blocked=audit_nrc_recipe(master["items"],bad,1000,standards)
+          assert not blocked["is_fully_compliant"]
+          assert any("calcium_mg" in k for k in blocked["failed"])
+          print("NEGATIVE audit",blocked["failed"],flush=True)
+          for weight in (2,10,25,50):
+              for factor in (1.4,1.6,2.0):
+                  e=calc_der(weight,"ADULT",custom_factor=factor)
+                  print("BATCH portion",weight,factor,e["der_kcal"],e["der_kcal"]/master["audit_1000kcal"]["actual_kcal_unrounded"],flush=True)
           PY
 
 # KAL retest after ingredient update
@@ -115,3 +134,5 @@ jobs:
 # Retry verified current workbook
 
 # Round 12 updated app hash bab774f7
+
+# Round 13 actual energy density regression
