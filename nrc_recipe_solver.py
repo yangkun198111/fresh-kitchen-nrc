@@ -10,6 +10,7 @@ NRC 2006（下限=RA，上限=SUL）鲜粮配方求解器与独立审计器 (OR-
 """
 
 from pathlib import Path
+import math
 from typing import Dict, List, Optional, Tuple
 import pandas as pd
 from ortools.linear_solver import pywraplp
@@ -221,15 +222,15 @@ def solve_nrc_recipe(
     for nut, rule in standards.items():
         if rule["ra_min"] is not None and rule["ra_min"] > 0:
             min_target = rule["ra_min"] * scale * (1.0 + rounding_margin)
-            ct = solver.Constraint(min_target, solver.infinity())
+            ct = solver.Constraint(0.0, solver.infinity())
             for ing in pool:
-                ct.SetCoefficient(w[ing["id"]], ing["nutrients"][nut] / 100.0)
+                ct.SetCoefficient(w[ing["id"]], (ing["nutrients"][nut] - rule["ra_min"] * (1.0 + rounding_margin) * ing["kcal"] / 1000.0) / 100.0)
             ct.SetCoefficient(deficit_ratio[nut], min_target)
         if rule["sul_max"] is not None:
             max_target = rule["sul_max"] * scale * (1.0 - rounding_margin)
-            ct = solver.Constraint(-solver.infinity(), max_target)
+            ct = solver.Constraint(-solver.infinity(), 0.0)
             for ing in pool:
-                ct.SetCoefficient(w[ing["id"]], ing["nutrients"][nut] / 100.0)
+                ct.SetCoefficient(w[ing["id"]], (ing["nutrients"][nut] - rule["sul_max"] * (1.0 - rounding_margin) * ing["kcal"] / 1000.0) / 100.0)
 
     # 6. 内脏供能占比固定 3%（按每 1000 kcal 30 kcal，organ_liver + organ_other 合计）
     organ_ids = [ing for ing in pool if ing["role_group"] in ("organ_liver", "organ_other")]
@@ -315,20 +316,23 @@ def solve_nrc_recipe(
                     "grams": grams,
                 })
 
+    actual_energy = sum(it["grams"] * next(ing["kcal"] for ing in pool if ing["id"] == it["id"]) / 100.0 for it in items)
     gaps = {}
     for nut, var in deficit_ratio.items():
-        ratio = var.solution_value()
-        if ratio > 1e-4:
-            min_target = standards[nut]["ra_min"] * scale
+        min_target = standards[nut]["ra_min"] * actual_energy / 1000.0
+        actual = sum(it["grams"] * next(ing["nutrients"][nut] for ing in pool if ing["id"] == it["id"]) / 100.0 for it in items)
+        ratio = max(0.0, min_target - actual) / min_target if min_target > 0 else 0.0
+        if ratio > 1e-9:
             gaps[nut] = {
                 "name": standards[nut]["name"],
                 "missing": round(ratio * min_target, 3),
                 "missing_pct": round(ratio * 100, 1),
             }
 
+    audit = audit_nrc_recipe(items, pool, target_kcal, standards, ca_p_range=ca_p_range, kcal_tolerance=kcal_tolerance, o6_epadha_range=o6_epadha_range)
     return {
         "status": status_name,
-        "is_compliant": len(gaps) == 0,
+        "is_compliant": len(gaps) == 0 and audit["is_fully_compliant"],
         "items": items,
         "gaps": gaps,
     }
@@ -355,16 +359,23 @@ def audit_nrc_recipe(
         for k in standards:
             totals[k] += g * ing["nutrients"][k] / 100.0
 
-    scale = target_kcal / 1000.0
+    scale = total_kcal / 1000.0
     failed = []
+    if not math.isfinite(total_kcal) or total_kcal <= 0:
+        failed.append("invalid_actual_kcal")
+    if not standards:
+        failed.append("empty_standards")
     if not (target_kcal * (1 - kcal_tolerance) <= total_kcal <= target_kcal * (1 + kcal_tolerance)):
         failed.append("kcal")
 
     for k, rule in standards.items():
         actual = totals[k]
-        if rule["ra_min"] is not None and actual + 1e-4 < rule["ra_min"] * scale:
+        if not math.isfinite(actual):
+            failed.append(f"{k}(invalid_total)")
+            continue
+        if rule["ra_min"] is not None and actual + 1e-9 < rule["ra_min"] * scale:
             failed.append(f"{k}(低于RA)")
-        if rule["sul_max"] is not None and actual - 1e-4 > rule["sul_max"] * scale:
+        if rule["sul_max"] is not None and actual - 1e-9 > rule["sul_max"] * scale:
             failed.append(f"{k}(超过SUL)")
 
     ca = totals.get("calcium_mg", 0.0)
@@ -410,6 +421,8 @@ def audit_nrc_recipe(
 
     return {
         "total_kcal": round(total_kcal, 1),
+        "actual_kcal_unrounded": total_kcal,
+        "nutrient_density_per_1000kcal": {k: v / scale for k, v in totals.items()} if scale > 0 and math.isfinite(scale) else {},
         "ca_p_ratio": round(ca_p, 2),
         "o6_g": round(o6_g, 2),
         "epa_dha_g": round(epa_dha_g, 2),
@@ -450,6 +463,7 @@ def solve_master_1000kcal(
     res["audit_1000kcal"] = audit_nrc_recipe(
         res["items"], pool, 1000.0, standards, ca_p_range=ca_p_range, kcal_tolerance=kcal_tolerance, o6_epadha_range=o6_epadha_range
     )
+    res["is_compliant"] = res["is_compliant"] and res["audit_1000kcal"]["is_fully_compliant"]
     return res
 
 
@@ -458,11 +472,14 @@ def scale_recipe(
     dog_der_kcal: float,
     pool: List[dict],
 ) -> dict:
-    """按犬只每日热量需求（DER / 1000）将 1,000 kcal 母配方等比缩放"""
+    """按犬只每日热量需求（DER / 母配方实际热量）将 1,000 kcal 母配方等比缩放"""
     if dog_der_kcal <= 0:
         raise ValueError("dog_der_kcal 必须大于 0")
     pool_map = {ing["id"]: ing for ing in pool}
-    factor = dog_der_kcal / float(master_result.get("base_kcal", 1000.0))
+    master_kcal = sum(it["grams"] * pool_map[it["id"]]["kcal"] / 100.0 for it in master_result["items"])
+    if not math.isfinite(master_kcal) or master_kcal <= 0:
+        raise ValueError("母配方实际热量无效")
+    factor = dog_der_kcal / master_kcal
     scaled_items = []
     actual_kcal = 0.0
     for it in master_result["items"]:
