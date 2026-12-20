@@ -139,6 +139,20 @@ jobs:
                   assert response["master_1000kcal"]["is_compliant"]
                   assert response["master_1000kcal"]["audit"]["is_fully_compliant"]
                   print("API PASS",stage,weight,response["energy"],response["daily_feeding_tip"],flush=True)
+          # Round 20: temporary expanded standards, never overwrite source workbook
+          from copy import deepcopy
+          for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
+              base=load_nrc_standards("NRC-2006-review-1.xlsx",stage)
+              expanded=deepcopy(base)
+              for key,adult,puppy in [["arginine_g",0.88,1.98],["histidine_g",0.48,0.98],["isoleucine_g",0.95,1.63],["leucine_g",1.7,3.22],["lysine_g",0.88,2.2],["methionine_g",0.83,0.88],["methionine_cystine_g",1.63,1.75],["phenylalanine_g",1.13,1.63],["phenylalanine_tyrosine_g",1.85,3.25],["threonine_g",1.08,2.03],["tryptophan_g",0.35,0.58],["valine_g",1.23,1.7],["potassium_mg",1000,1100],["epa_dha_g",0.11,0.13],["arachidonic_20_4_g",None,0.08],["vit_k_ug",410,410]]:
+                  ra=adult if stage=="ADULT" else puppy
+                  if ra is not None:
+                      expanded[key]={"ra_min":ra,"sul_max":2.8 if key=="epa_dha_g" else None,"name":key,"unit":"per1000kcal"}
+              expanded["linoleic_18_2_g"]["sul_max"]=16.3
+              pool,groups=load_locked_pool("ingredients.xlsx",stage)
+              result=solve_master_1000kcal(pool,expanded,groups,ca_p_range=ratio)
+              print("ROUND20 RESULT",stage,len(expanded),result,flush=True)
+              print("ROUND20 PASS",stage,result.get("is_compliant"),flush=True)
           PY
 
 # KAL retest after ingredient update
