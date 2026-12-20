@@ -28,6 +28,7 @@ from nrc_recipe_solver import (
     load_locked_pool,
     load_nrc_standards,
     scale_recipe,
+    plan_audited_batch,
     solve_master_1000kcal,
 )
 
@@ -194,7 +195,14 @@ def generate_recipe(req: RecipeRequest):
             },
         )
 
-    actual_master_kcal = master["audit_1000kcal"]["total_kcal"]
+    batch_plan = plan_audited_batch(master, energy["der_kcal"], pool, standards,
+                                    ca_p_range=ca_p_range)
+    if not batch_plan["is_compliant"]:
+        raise HTTPException(status_code=503, detail={
+            "error": "BATCH_AUDIT_FAILED_BLOCKED",
+            "attempts": batch_plan["attempts"],
+        })
+    actual_master_kcal = master["audit_1000kcal"]["actual_kcal_unrounded"]
     portions_per_day = energy["der_kcal"] / actual_master_kcal if actual_master_kcal > 0 else 0.0
     days_per_batch = (actual_master_kcal / energy["der_kcal"]) if energy["der_kcal"] > 0 else 0.0
 
@@ -212,6 +220,8 @@ def generate_recipe(req: RecipeRequest):
             "allergies_excluded": req.allergies,
         },
         "energy": energy,
+        "standards_count": len(standards),
+        "audited_batch_plan": batch_plan,
         "daily_feeding_tip": {
             "daily_der_kcal": energy["der_kcal"],
             "master_batch_kcal": actual_master_kcal,
