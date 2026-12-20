@@ -26,24 +26,19 @@ from pydantic import BaseModel, Field
 
 from nrc_recipe_solver import (
     load_locked_pool,
-    load_nrc_standards,
+    NUTRIENT_COL_MAP,
     scale_recipe,
     solve_master_1000kcal,
 )
+
+from nrc_adapter import load_nrc_standards, read_nrc_rows
 
 BASE_DIR = Path(__file__).resolve().parent
 
 
 def resolve_data_paths() -> Tuple[Path, Path]:
     """优先读取固定目录 data/，兼容本地同目录文件名"""
-    ing_primary = BASE_DIR / "data" / "ingredients" / "ingredients.xlsx"
-    ing_fallback = BASE_DIR / "原料库_求解器专用锁定版.xlsx"
-    std_primary = BASE_DIR / "data" / "standards" / "nrc_2006.xlsx"
-    std_fallback = BASE_DIR / "AAFCO_NRC_犬营养标准_per1000kcal.xlsx"
-
-    ing_path = ing_primary if ing_primary.exists() else ing_fallback
-    std_path = std_primary if std_primary.exists() else std_fallback
-    return ing_path, std_path
+    return BASE_DIR / "ingredients.xlsx", BASE_DIR / "NRC-2006-review-1.xlsx"
 
 
 def file_sha256_short(path: Path) -> str:
@@ -128,7 +123,8 @@ app = FastAPI(
 def health():
     ing_path, std_path = resolve_data_paths()
     return {
-        "status": "ok",
+        "status": "preview",
+        "recipe_enabled": False,
         "ingredients_file": str(ing_path.name),
         "ingredients_exists": ing_path.exists(),
         "ingredients_sha256": file_sha256_short(ing_path) if ing_path.exists() else None,
@@ -147,8 +143,8 @@ def generate_recipe(req: RecipeRequest):
         raise HTTPException(status_code=500, detail=f"未找到营养标准文件: {std_path}")
 
     stage = req.life_stage.upper()
-    if not (stage == "ADULT" or stage.startswith("PUPPY")):
-        raise HTTPException(status_code=400, detail="life_stage 仅支持 ADULT 或 PUPPY")
+    if stage not in ("ADULT", "PUPPY_4_14W", "PUPPY_OVER_14W"):
+        raise HTTPException(status_code=400, detail="life_stage 仅支持 ADULT、PUPPY_4_14W、PUPPY_OVER_14W")
 
     ca_p_range = (1.1, 1.4) if stage.startswith("PUPPY") else (1.1, 1.5)
     energy = calc_der(
@@ -160,7 +156,7 @@ def generate_recipe(req: RecipeRequest):
     )
 
     try:
-        standards = load_nrc_standards(str(std_path), stage)
+        standards = load_nrc_standards(str(std_path), stage, NUTRIENT_COL_MAP)
         pool, group_limits = load_locked_pool(str(ing_path), stage, allergies=req.allergies)
         master = solve_master_1000kcal(
             pool=pool,
@@ -175,6 +171,7 @@ def generate_recipe(req: RecipeRequest):
     if master["status"] not in ("OPTIMAL", "FEASIBLE") or not master["items"]:
         raise HTTPException(status_code=422, detail="当前过敏/约束条件下无可行配方，请检查排除食材列表。")
 
+    raise HTTPException(status_code=503, detail="测试阶段：每日缩放配方独立审计尚未验证，暂不提供可喂食配方。")
     scaled = scale_recipe(master, energy["der_kcal"], pool)
 
     # 返回完整 JSON 快照，便于订单与历史配方留档追溯
