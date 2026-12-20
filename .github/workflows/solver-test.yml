@@ -24,7 +24,7 @@ jobs:
           test "$actual" = "a255d0fd77f6441104b1bf5499bd3b6766e79173"
           actual=$(git hash-object 'app.py')
           echo "app.py $actual"
-          test "$actual" = "6089a8e3b4ee1243e865438d99d1fd8723dbdc14"
+          test "$actual" = "75d03eec24f43347b9262a92d3e086cdf8cad9ce"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -181,6 +181,21 @@ jobs:
           blocked=plan_audited_batch(master,der,pool,{**adult,"calcium_mg":{**adult["calcium_mg"],"ra_min":1e9}})
           assert not blocked["is_compliant"] and blocked["batch"] is None
           print("ROUND22 NEGATIVE PASS",flush=True)
+          for stage,weight,factor in [("ADULT",2,1.8),("ADULT",7,1.2),("ADULT",65,1.4),("PUPPY",2,3),("PUPPY",5,3),("PUPPY",10,2),("PUPPY",15,2),("PUPPY",25,2),("PUPPY",35,2),("PUPPY",50,2)]:
+              response=generate_recipe(RecipeRequest(weight_kg=weight,life_stage=stage,custom_factor=factor))
+              plan=response["audited_batch_plan"]
+              assert plan["is_compliant"] and plan["audit"]["is_fully_compliant"]
+              print("ROUND23 API",stage,weight,response["standards_count"],plan["planned_days"],plan["audit"]["failed"],flush=True)
+          for excluded in [["ING_004_FDC174046"],["ING_008_FDC175167"],["ING_072_EXT"]]:
+              try:
+                  response=generate_recipe(RecipeRequest(weight_kg=10,life_stage="ADULT",allergies=excluded))
+                  plan=response["audited_batch_plan"]
+                  assert plan["is_compliant"]
+                  assert not any(i["id"] in excluded for i in plan["batch"]["items"])
+                  print("ROUND23 EXCLUSION PASS",excluded,flush=True)
+              except HTTPException as e:
+                  assert e.status_code in (422,503)
+                  print("ROUND23 EXCLUSION BLOCKED",excluded,e.status_code,flush=True)
           PY
 
 # KAL retest after ingredient update
