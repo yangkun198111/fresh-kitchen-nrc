@@ -153,6 +153,23 @@ jobs:
               result=solve_master_1000kcal(pool,expanded,groups,ca_p_range=ratio)
               print("ROUND20 RESULT",stage,len(expanded),result,flush=True)
               print("ROUND20 PASS",stage,result.get("is_compliant"),flush=True)
+          # Round 21 adult profiles: expanded master batch and daily scaling
+          profiles=[("Chihuahua",2,3,"medium",False,1.8),("Pomeranian",3.5,7,"low",True,1.0),("Poodle",5,5,"medium",True,1.6),("Bichon",7,6,"low",True,1.2),("Shiba",10,5,"medium",False,1.8),("Corgi",14,8,"low",True,1.0),("BorderCollie",18,5,"high",False,2.0),("Labrador",30,6,"medium",True,1.4),("GermanShepherd",38,4,"high",False,2.2),("GreatDane",65,5,"low",True,1.4)]
+          adult=load_nrc_standards("NRC-2006-review-1.xlsx","ADULT")
+          for key,ra in [("arginine_g",.88),("histidine_g",.48),("isoleucine_g",.95),("leucine_g",1.7),("lysine_g",.88),("methionine_g",.83),("methionine_cystine_g",1.63),("phenylalanine_g",1.13),("phenylalanine_tyrosine_g",1.85),("threonine_g",1.08),("tryptophan_g",.35),("valine_g",1.23),("potassium_mg",1000),("epa_dha_g",.11),("vit_k_ug",410)]:
+              adult[key]={"ra_min":ra,"sul_max":2.8 if key=="epa_dha_g" else None,"name":key,"unit":"per1000kcal"}
+          adult["linoleic_18_2_g"]["sul_max"]=16.3
+          pool,groups=load_locked_pool("ingredients.xlsx","ADULT")
+          for name,weight,bcs,activity,neutered,factor in profiles:
+              energy=calc_der(weight,"ADULT",custom_factor=factor)
+              der=energy["der_kcal"]
+              master=solve_master_1000kcal(pool,adult,groups)
+              assert master["is_compliant"]
+              kcal=master["audit_1000kcal"]["actual_kcal_unrounded"]
+              scaled=scale_recipe(master,der,pool)
+              audit=audit_nrc_recipe(scaled["items"],pool,der,adult)
+              api=generate_recipe(RecipeRequest(weight_kg=weight,life_stage="ADULT",custom_factor=factor))
+              print("ROUND21",dict(name=name,weight=weight,bcs=bcs,activity=activity,neutered=neutered,factor=factor,der=der,master_pass=master["is_compliant"],standards=len(adult),portion=der/kcal,days=kcal/der,daily_kcal=scaled["actual_kcal"],daily_pass=audit["is_fully_compliant"],daily_failed=audit["failed"],daily_iodine=[i for i in scaled["items"] if i["role_group"]=="iodine_source"],api_pass=api["master_1000kcal"]["is_compliant"]),flush=True)
           PY
 
 # KAL retest after ingredient update
