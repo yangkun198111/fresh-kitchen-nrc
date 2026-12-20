@@ -18,7 +18,7 @@ jobs:
           test "$actual" = "5e5ce7b48ff8ba2cdd818a52db9578817062d862"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
-          test "$actual" = "884b00eed1dcde3b8b94eade5931eb2d02d1ef55"
+          test "$actual" = "4564d9ba2ac9ad486a2b9a74ecc7a124b800a5fd"
           actual=$(git hash-object 'NRC-2006-review-1.xlsx')
           echo "NRC-2006-review-1.xlsx $actual"
           test "$actual" = "a255d0fd77f6441104b1bf5499bd3b6766e79173"
@@ -37,6 +37,9 @@ jobs:
           print("Sheets:", openpyxl.load_workbook("NRC-2006-review-1.xlsx", read_only=True).sheetnames)
           import pandas as pd
           df=pd.read_excel("ingredients.xlsx",sheet_name="生鲜营养数据库_锁定版")
+          iodine=df[df["role_group"]=="iodine_source"]
+          print("IODINE limits",iodine[["id","min_g","max_g"]].to_dict("records"),flush=True)
+          assert not iodine.empty and (iodine["max_g"]<=0.05).all()
           kal=df[df["id"].astype(str).str.contains("KAL",case=False)]
           print("KAL rows:",kal[["id","role_group","is_enabled","is_locked","suitable_puppy","min_g","max_g"]].to_dict("records"),flush=True)
           for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
@@ -47,6 +50,9 @@ jobs:
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
               print(stage, "KAL selected", [i for i in result.get("items",[]) if "KAL" in str(i)],flush=True)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
+              iodine_items=[i for i in result["items"] if i["role_group"]=="iodine_source"]
+              print("IODINE selected",stage,iodine_items,flush=True)
+              assert sum(i["grams"] for i in iodine_items)<=0.05+1e-9
               audit=result["audit_1000kcal"]
               assert result["is_compliant"] == audit["is_fully_compliant"]
               for k,v in standards.items():
@@ -147,3 +153,5 @@ jobs:
 # Round 14 updated app integration
 
 # Round 16 updated NRC, ingredients and solver
+
+# Round 17 iodine dose regression
