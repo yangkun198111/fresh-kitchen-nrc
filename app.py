@@ -31,13 +31,19 @@ from nrc_recipe_solver import (
     solve_master_1000kcal,
 )
 
-
 BASE_DIR = Path(__file__).resolve().parent
 
 
 def resolve_data_paths() -> Tuple[Path, Path]:
     """优先读取固定目录 data/，兼容本地同目录文件名"""
-    return BASE_DIR / "ingredients.xlsx", BASE_DIR / "NRC-2006-review-1.xlsx"
+    ing_primary = BASE_DIR / "data" / "ingredients" / "ingredients.xlsx"
+    ing_fallback = BASE_DIR / "原料库_求解器专用锁定版.xlsx"
+    std_primary = BASE_DIR / "data" / "standards" / "nrc_2006.xlsx"
+    std_fallback = BASE_DIR / "AAFCO_NRC_犬营养标准_per1000kcal.xlsx"
+
+    ing_path = ing_primary if ing_primary.exists() else ing_fallback
+    std_path = std_primary if std_primary.exists() else std_fallback
+    return ing_path, std_path
 
 
 def file_sha256_short(path: Path) -> str:
@@ -122,8 +128,7 @@ app = FastAPI(
 def health():
     ing_path, std_path = resolve_data_paths()
     return {
-        "status": "preview",
-        "recipe_enabled": False,
+        "status": "ok",
         "ingredients_file": str(ing_path.name),
         "ingredients_exists": ing_path.exists(),
         "ingredients_sha256": file_sha256_short(ing_path) if ing_path.exists() else None,
@@ -142,8 +147,8 @@ def generate_recipe(req: RecipeRequest):
         raise HTTPException(status_code=500, detail=f"未找到营养标准文件: {std_path}")
 
     stage = req.life_stage.upper()
-    if stage not in ("ADULT", "PUPPY_4_14W", "PUPPY_OVER_14W"):
-        raise HTTPException(status_code=400, detail="life_stage 仅支持 ADULT、PUPPY_4_14W、PUPPY_OVER_14W")
+    if not (stage == "ADULT" or stage.startswith("PUPPY")):
+        raise HTTPException(status_code=400, detail="life_stage 仅支持 ADULT 或 PUPPY")
 
     ca_p_range = (1.1, 1.4) if stage.startswith("PUPPY") else (1.1, 1.5)
     energy = calc_der(
@@ -170,10 +175,11 @@ def generate_recipe(req: RecipeRequest):
     if master["status"] not in ("OPTIMAL", "FEASIBLE") or not master["items"]:
         raise HTTPException(status_code=422, detail="当前过敏/约束条件下无可行配方，请检查排除食材列表。")
 
-    raise HTTPException(status_code=503, detail="测试阶段：每日缩放配方独立审计尚未验证，暂不提供可喂食配方。")
-    scaled = scale_recipe(master, energy["der_kcal"], pool)
+    actual_master_kcal = master["audit_1000kcal"]["total_kcal"]
+    portions_per_day = energy["der_kcal"] / actual_master_kcal if actual_master_kcal > 0 else 0.0
+    days_per_batch = (actual_master_kcal / energy["der_kcal"]) if energy["der_kcal"] > 0 else 0.0
 
-    # 返回完整 JSON 快照，便于订单与历史配方留档追溯
+    # 返回 1,000 kcal 完整母配方 + 每日喂食提示（避免单日小体重取整误差）
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "standard": "NRC_2006_PER_1000KCAL",
@@ -187,6 +193,17 @@ def generate_recipe(req: RecipeRequest):
             "allergies_excluded": req.allergies,
         },
         "energy": energy,
+        "daily_feeding_tip": {
+            "daily_der_kcal": energy["der_kcal"],
+            "master_batch_kcal": actual_master_kcal,
+            "portions_per_day": round(portions_per_day, 2),
+            "days_per_batch": round(days_per_batch, 2),
+            "tip": (
+                f"本配方按每 1,000 kcal 标准设计（实得 {actual_master_kcal} kcal）。"
+                f"您的狗狗每日需求约 {energy['der_kcal']} kcal，"
+                f"建议整锅制作后分装，每日喂食约 {portions_per_day:.2f} 份（一锅约可吃 {days_per_batch:.1f} 天）。"
+            ),
+        },
         "master_1000kcal": {
             "status": master["status"],
             "is_compliant": master["is_compliant"],
@@ -194,5 +211,4 @@ def generate_recipe(req: RecipeRequest):
             "gaps": master["gaps"],
             "audit": master["audit_1000kcal"],
         },
-        "daily_scaled_recipe": scaled,
     }
