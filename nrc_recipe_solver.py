@@ -22,6 +22,9 @@ NUTRIENT_COL_MAP = {
     "carb_g": "碳水化合物（g/100克）",
     "ash_g": "灰分（g/100克）",
     "linoleic_18_2_g": "多不饱和脂肪酸 18:2（g/100克）",
+    "arachidonic_20_4_g": "多不饱和脂肪酸 20:4（g/100克）",
+    "epa_g": "多不饱和脂肪酸 20:5 n-3 (EPA)（g/100克）",
+    "dha_g": "多不饱和脂肪酸 22:6 n-3 (DHA)（g/100克）",
     "calcium_mg": "钙（mg/100克）",
     "phosphorus_mg": "磷（mg/100克）",
     "magnesium_mg": "镁（mg/100克）",
@@ -144,6 +147,7 @@ def solve_nrc_recipe(
     standards: Dict[str, dict],
     group_limits: Dict[str, Tuple[int, int]],
     ca_p_range: Tuple[float, float] = (1.1, 1.5),
+    o6_epadha_range: Tuple[float, float] = (3.0, 5.0),
     kcal_tolerance: float = 0.03,
     rounding_margin: float = 0.015,
 ) -> dict:
@@ -272,6 +276,18 @@ def solve_nrc_recipe(
             ct_lo.SetCoefficient(w[ing["id"]], ca - r_min * p)
             ct_hi.SetCoefficient(w[ing["id"]], ca - r_max * p)
 
+    # 8. O6 (18:2 + 20:4) : (EPA + DHA) = 3:1 ~ 5:1 线性约束（内部收紧 0.05 防舍入越界）
+    if o6_epadha_range is not None:
+        o_min, o_max = o6_epadha_range[0] + 0.05, o6_epadha_range[1] - 0.05
+        o6_lo = solver.Constraint(0.0, solver.infinity())
+        o6_hi = solver.Constraint(-solver.infinity(), 0.0)
+        for ing in pool:
+            n = ing["nutrients"]
+            o6 = (n["linoleic_18_2_g"] + n["arachidonic_20_4_g"]) / 100.0
+            ed = (n["epa_g"] + n["dha_g"]) / 100.0
+            o6_lo.SetCoefficient(w[ing["id"]], o6 - o_min * ed)
+            o6_hi.SetCoefficient(w[ing["id"]], o6 - o_max * ed)
+
     status = solver.Solve()
     status_map = {
         pywraplp.Solver.OPTIMAL: "OPTIMAL",
@@ -325,6 +341,7 @@ def audit_nrc_recipe(
     standards: Dict[str, dict],
     ca_p_range: Tuple[float, float] = (1.1, 1.5),
     kcal_tolerance: float = 0.03,
+    o6_epadha_range: Tuple[float, float] = (3.0, 5.0),
 ) -> dict:
     """独立审计：用最终四舍五入后的克数重新从锁定快照累加校验"""
     pool_map = {ing["id"]: ing for ing in pool}
@@ -379,9 +396,24 @@ def audit_nrc_recipe(
     if fib_dm > 5.0:
         failed.append(f"fiber_dm({fib_dm:.1f}%)")
 
+    o6_g = sum(
+        it["grams"] * (pool_map[it["id"]]["nutrients"]["linoleic_18_2_g"] + pool_map[it["id"]]["nutrients"]["arachidonic_20_4_g"]) / 100.0
+        for it in items
+    )
+    epa_dha_g = sum(
+        it["grams"] * (pool_map[it["id"]]["nutrients"]["epa_g"] + pool_map[it["id"]]["nutrients"]["dha_g"]) / 100.0
+        for it in items
+    )
+    o6_ed_ratio = (o6_g / epa_dha_g) if epa_dha_g > 0 else 0.0
+    if o6_epadha_range is not None and not (o6_epadha_range[0] <= o6_ed_ratio <= o6_epadha_range[1]):
+        failed.append(f"o6_epadha_ratio({o6_ed_ratio:.2f})")
+
     return {
         "total_kcal": round(total_kcal, 1),
         "ca_p_ratio": round(ca_p, 2),
+        "o6_g": round(o6_g, 2),
+        "epa_dha_g": round(epa_dha_g, 2),
+        "o6_epadha_ratio": round(o6_ed_ratio, 2),
         "protein_dm_pct": round(p_dm, 1),
         "fat_dm_pct": round(f_dm, 1),
         "fiber_dm_pct": round(fib_dm, 1),
@@ -401,6 +433,7 @@ def solve_master_1000kcal(
     ca_p_range: Tuple[float, float] = (1.1, 1.5),
     kcal_tolerance: float = 0.03,
     rounding_margin: float = 0.015,
+    o6_epadha_range: Tuple[float, float] = (3.0, 5.0),
 ) -> dict:
     """固定按 1,000 kcal NRC 2006 标准求解母配方（所有比例与营养上下限均以 1,000 kcal 为基准）"""
     res = solve_nrc_recipe(
@@ -411,10 +444,11 @@ def solve_master_1000kcal(
         ca_p_range=ca_p_range,
         kcal_tolerance=kcal_tolerance,
         rounding_margin=rounding_margin,
+        o6_epadha_range=o6_epadha_range,
     )
     res["base_kcal"] = 1000.0
     res["audit_1000kcal"] = audit_nrc_recipe(
-        res["items"], pool, 1000.0, standards, ca_p_range=ca_p_range, kcal_tolerance=kcal_tolerance
+        res["items"], pool, 1000.0, standards, ca_p_range=ca_p_range, kcal_tolerance=kcal_tolerance, o6_epadha_range=o6_epadha_range
     )
     return res
 
