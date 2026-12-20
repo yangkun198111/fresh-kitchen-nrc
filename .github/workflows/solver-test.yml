@@ -21,6 +21,10 @@ jobs:
           from nrc_recipe_solver import load_locked_pool, load_nrc_standards, solve_master_1000kcal
           import openpyxl
           print("Sheets:", openpyxl.load_workbook("NRC-2006-review-1.xlsx", read_only=True).sheetnames)
+          import pandas as pd
+          df=pd.read_excel("ingredients.xlsx",sheet_name="生鲜营养数据库_锁定版")
+          kal=df[df["id"].astype(str).str.contains("KAL",case=False)]
+          print("KAL rows:",kal[["id","role_group","is_enabled","is_locked","suitable_puppy","min_g","max_g"]].to_dict("records"),flush=True)
           for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
               standards=load_nrc_standards("NRC-2006-review-1.xlsx",stage)
               pool, groups=load_locked_pool("ingredients.xlsx",stage)
