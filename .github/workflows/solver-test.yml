@@ -24,7 +24,7 @@ jobs:
           test "$actual" = "3f6dfb7166f06927b3ad069004246b773187bb29"
           actual=$(git hash-object 'app.py')
           echo "app.py $actual"
-          test "$actual" = "71f80857d40f9d2f4475b7cf303ffeb3627f0373"
+          test "$actual" = "bab774f7788106daa9f1ae711a90c5d6dfddbe2c"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -84,6 +84,16 @@ jobs:
               generate_recipe(req)
           except HTTPException as e:
               print("DOG API",e.status_code,e.detail,flush=True)
+          from app import health, resolve_data_paths
+          print("NEWAPP health",health(),flush=True)
+          print("NEWAPP paths",[(str(p),p.exists()) for p in resolve_data_paths()],flush=True)
+          for factor in (1.4,1.6):
+              req=RecipeRequest(weight_kg=10,life_stage="ADULT",activity_key="ADULT_NEUTERED",custom_factor=factor)
+              try:
+                  response=generate_recipe(req)
+                  print("NEWAPP response",factor,response,flush=True)
+              except HTTPException as e:
+                  print("NEWAPP error",factor,e.status_code,e.detail,flush=True)
           PY
 
 # KAL retest after ingredient update
@@ -103,3 +113,5 @@ jobs:
 # Round 11 adult 10kg low activity custom factor 1.4
 
 # Retry verified current workbook
+
+# Round 12 updated app hash bab774f7
