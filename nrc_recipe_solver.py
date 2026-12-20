@@ -47,6 +47,28 @@ NUTRIENT_COL_MAP = {
     "folate_ug": "总叶酸（µg/100克）",
     "vit_b12_ug": "维生素B12（µg/100克）",
     "choline_mg": "总胆碱（mg/100克）",
+    "arginine_g": "精氨酸（g/100克）",
+    "histidine_g": "组氨酸（g/100克）",
+    "isoleucine_g": "异亮氨酸（g/100克）",
+    "leucine_g": "亮氨酸（g/100克）",
+    "lysine_g": "赖氨酸（g/100克）",
+    "methionine_g": "蛋氨酸（g/100克）",
+    "cystine_g": "胱氨酸（g/100克）",
+    "phenylalanine_g": "苯丙氨酸（g/100克）",
+    "tyrosine_g": "酪氨酸（g/100克）",
+    "threonine_g": "苏氨酸（g/100克）",
+    "tryptophan_g": "色氨酸（g/100克）",
+    "valine_g": "缬氨酸（g/100克）",
+    "potassium_mg": "钾（mg/100克）",
+    "vit_k1_ug": "维生素K1（叶绿醌）（µg/100克）",
+    "vit_k2_ug": "维生素K2（MK-4）（µg/100克）",
+    "fatty_18_3_g": "多不饱和脂肪酸 18:3（g/100克）",
+}
+COMBINED_NUTRIENTS = {
+    "methionine_cystine_g": ("methionine_g", "cystine_g"),
+    "phenylalanine_tyrosine_g": ("phenylalanine_g", "tyrosine_g"),
+    "epa_dha_g": ("epa_g", "dha_g"),
+    "vit_k_ug": ("vit_k1_ug", "vit_k2_ug"),
 }
 
 
@@ -64,11 +86,15 @@ def load_nrc_standards(std_xlsx: str, life_stage: str) -> Dict[str, dict]:
     standards = {}
     for _, r in df.iterrows():
         key = str(r["nutrient_key"]).strip()
-        if key not in NUTRIENT_COL_MAP:
-            continue
         ra = None if pd.isna(r[ra_col]) else float(r[ra_col])
         sul = None if pd.isna(r[sul_col]) else float(r[sul_col])
         if ra is not None or sul is not None:
+            if key == "chloride_mg":
+                continue
+            if key not in NUTRIENT_COL_MAP and key not in COMBINED_NUTRIENTS:
+                raise ValueError(f"未映射的适用NRC标准: {key}")
+            if key in standards:
+                raise ValueError(f"重复NRC标准: {key}")
             standards[key] = {"ra_min": ra, "sul_max": sul, "name": r["中文名称"], "unit": r["单位"]}
 
     # 安全兜底：NRC 2006 未单列碘 SUL，工程上强制限制碘不超过 3 * RA (660 µg/1000kcal)，防海带粉过量
@@ -109,13 +135,19 @@ def load_locked_pool(
 
         nuts = {}
         for k, col in NUTRIENT_COL_MAP.items():
-            val = float(r[col]) if pd.notna(r[col]) else 0.0
+            if pd.isna(r[col]):
+                raise ValueError(f"食材 {iid} 营养数据未知: {col}")
+            val = float(r[col])
+            if not math.isfinite(val) or val < 0:
+                raise ValueError(f"食材 {iid} 营养数据无效: {col}")
             if k == "vit_d_ug" and val == 0.0:
                 iu_col = "维生素D（D2+D3，国际单位）（IU/100克）"
                 iu_val = float(r[iu_col]) if pd.notna(r[iu_col]) else 0.0
                 if iu_val > 0:
                     val = iu_val / 40.0
             nuts[k] = val
+        for key, parts in COMBINED_NUTRIENTS.items():
+            nuts[key] = sum(nuts[part] for part in parts)
 
         pool.append({
             "id": iid,
