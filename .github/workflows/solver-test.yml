@@ -15,7 +15,7 @@ jobs:
         run: |
           actual=$(git hash-object 'nrc_recipe_solver.py')
           echo "nrc_recipe_solver.py $actual"
-          test "$actual" = "5e5ce7b48ff8ba2cdd818a52db9578817062d862"
+          test "$actual" = "7ed6958f8b0ce49cee398253abe797626f48253c"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
           test "$actual" = "4564d9ba2ac9ad486a2b9a74ecc7a124b800a5fd"
@@ -52,6 +52,14 @@ jobs:
               pool, groups=load_locked_pool("ingredients.xlsx",stage)
               print(stage, "ingredients",len(pool),"standards",len(standards),flush=True)
               assert pool and standards
+              for ing in pool:
+                  n=ing["nutrients"]
+                  assert n["vit_k_ug"] == n["vit_k1_ug"] + n["vit_k2_ug"]
+                  assert n["methionine_cystine_g"] == n["methionine_g"] + n["cystine_g"]
+                  assert n["phenylalanine_tyrosine_g"] == n["phenylalanine_g"] + n["tyrosine_g"]
+                  assert n["epa_dha_g"] == n["epa_g"] + n["dha_g"]
+                  assert "potassium_mg" in n and "arginine_g" in n
+              print("ROUND19 mapping checks passed",stage,flush=True)
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
               print(stage, "KAL selected", [i for i in result.get("items",[]) if "KAL" in str(i)],flush=True)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
