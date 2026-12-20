@@ -62,6 +62,26 @@ jobs:
                   for ing in pool:
                       if any(ing["nutrients"][k]>0 for k in keys):
                           print("DIAG candidate",ing["id"],ing["name"],ing["role_group"],ing["min_g"],ing["max_g"],{k:ing["nutrients"][k] for k in keys},flush=True)
+          from app import calc_der, RecipeRequest, generate_recipe
+          from fastapi import HTTPException
+          from nrc_recipe_solver import scale_recipe
+          req=RecipeRequest(weight_kg=10,life_stage="ADULT",activity_key="ADULT_NEUTERED",custom_factor=1.4)
+          energy=calc_der(req.weight_kg,req.life_stage,req.activity_key,req.custom_factor)
+          print("DOG energy",energy,flush=True)
+          standards=load_nrc_standards("NRC-2006-review-1.xlsx","ADULT")
+          pool,groups=load_locked_pool("ingredients.xlsx","ADULT")
+          master=solve_master_1000kcal(pool,standards,groups,ca_p_range=(1.1,1.5))
+          scaled=scale_recipe(master,energy["der_kcal"],pool)
+          print("DOG scaled",scaled,flush=True)
+          pm={i["id"]:i for i in pool}
+          for k,v in standards.items():
+              actual=sum(it["grams"]*pm[it["id"]]["nutrients"][k]/100 for it in scaled["items"])
+              density=actual*1000/scaled["actual_kcal"]
+              print("DOG nutrient",k,dict(actual=actual,density=density,ra=v["ra_min"],sul=v["sul_max"]),flush=True)
+          try:
+              generate_recipe(req)
+          except HTTPException as e:
+              print("DOG API",e.status_code,e.detail,flush=True)
           PY
 
 # KAL retest after ingredient update
@@ -77,3 +97,5 @@ jobs:
 # Retest updated role exclusions 34d26359596da62660c7e62f29c96b6f3feb40d8
 
 # Round 10 verified inputs
+
+# Round 11 adult 10kg low activity custom factor 1.4
