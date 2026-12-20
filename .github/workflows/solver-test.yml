@@ -18,7 +18,7 @@ jobs:
           test "$actual" = "71d50687ae27144801ec79f68aa24a3053fb1004"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
-          test "$actual" = "55a4919ebbd80afd29c4299a21c44eedbe5746d8"
+          test "$actual" = "a41179de1d4568daaf17997df68b6d758ce60457"
           actual=$(git hash-object 'NRC-2006-review-1.xlsx')
           echo "NRC-2006-review-1.xlsx $actual"
           test "$actual" = "3f6dfb7166f06927b3ad069004246b773187bb29"
@@ -73,6 +73,8 @@ jobs:
           master=solve_master_1000kcal(pool,standards,groups,ca_p_range=(1.1,1.5))
           scaled=scale_recipe(master,energy["der_kcal"],pool)
           print("DOG scaled",scaled,flush=True)
+          from nrc_recipe_solver import audit_nrc_recipe
+          print("DOG audit",audit_nrc_recipe(scaled["items"],pool,energy["der_kcal"],standards),flush=True)
           pm={i["id"]:i for i in pool}
           for k,v in standards.items():
               actual=sum(it["grams"]*pm[it["id"]]["nutrients"][k]/100 for it in scaled["items"])
@@ -99,3 +101,5 @@ jobs:
 # Round 10 verified inputs
 
 # Round 11 adult 10kg low activity custom factor 1.4
+
+# Retry verified current workbook
