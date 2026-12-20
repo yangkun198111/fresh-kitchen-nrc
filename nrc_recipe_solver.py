@@ -530,6 +530,29 @@ def scale_recipe(
     }
 
 
+
+def plan_audited_batch(master_result, dog_der_kcal, pool, standards,
+                       ca_p_range=(1.1, 1.5), max_days=7):
+    """Return only independently audited rounded batches; otherwise block."""
+    if not math.isfinite(dog_der_kcal) or dog_der_kcal <= 0:
+        raise ValueError("DER invalid")
+    if not master_result.get("is_compliant") or not standards:
+        raise ValueError("Master or standards invalid")
+    attempts = []
+    for days in range(1, max_days + 1):
+        target = dog_der_kcal * days
+        batch = scale_recipe(master_result, target, pool)
+        audit = audit_nrc_recipe(batch["items"], pool, target, standards,
+                                 ca_p_range=ca_p_range)
+        attempts.append({"days": days, "failed": audit["failed"]})
+        if audit["is_fully_compliant"]:
+            actual = audit["actual_kcal_unrounded"]
+            return {"is_compliant": True, "batch": batch, "audit": audit,
+                    "planned_days": days, "days_per_batch": actual / dog_der_kcal,
+                    "daily_fraction": dog_der_kcal / actual, "attempts": attempts}
+    return {"is_compliant": False, "batch": None, "attempts": attempts}
+
+
 if __name__ == "__main__":
     base = Path("/working_dir/c_08dc0560c57ac321/artifacts/file_generation/ttl=63d/output")
     ing_file = str(base / "原料库_求解器专用锁定版.xlsx")
