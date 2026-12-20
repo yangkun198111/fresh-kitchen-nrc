@@ -532,7 +532,7 @@ def scale_recipe(
 
 
 def plan_audited_batch(master_result, dog_der_kcal, pool, standards,
-                       ca_p_range=(1.1, 1.5), max_days=7):
+                       ca_p_range=(1.1, 1.5), max_days=7, kcal_tolerance=0.03):
     """Return only independently audited rounded batches; otherwise block."""
     if not math.isfinite(dog_der_kcal) or dog_der_kcal <= 0:
         raise ValueError("DER invalid")
@@ -543,7 +543,10 @@ def plan_audited_batch(master_result, dog_der_kcal, pool, standards,
         target = dog_der_kcal * days
         batch = scale_recipe(master_result, target, pool)
         audit = audit_nrc_recipe(batch["items"], pool, target, standards,
-                                 ca_p_range=ca_p_range)
+                                 ca_p_range=ca_p_range, kcal_tolerance=kcal_tolerance)
+        if audit["actual_kcal_unrounded"] < dog_der_kcal:
+            audit["failed"].append("batch_less_than_daily_der")
+            audit["is_fully_compliant"] = False
         attempts.append({"days": days, "failed": audit["failed"]})
         if audit["is_fully_compliant"]:
             actual = audit["actual_kcal_unrounded"]
