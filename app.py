@@ -196,7 +196,7 @@ def generate_recipe(req: RecipeRequest):
         )
 
     batch_plan = plan_audited_batch(master, energy["der_kcal"], pool, standards,
-                                    ca_p_range=ca_p_range)
+                                    ca_p_range=ca_p_range, kcal_tolerance=req.kcal_tolerance)
     if not batch_plan["is_compliant"]:
         raise HTTPException(status_code=503, detail={
             "error": "BATCH_AUDIT_FAILED_BLOCKED",
