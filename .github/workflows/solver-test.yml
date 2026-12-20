@@ -24,7 +24,7 @@ jobs:
           test "$actual" = "3f6dfb7166f06927b3ad069004246b773187bb29"
           actual=$(git hash-object 'app.py')
           echo "app.py $actual"
-          test "$actual" = "bab774f7788106daa9f1ae711a90c5d6dfddbe2c"
+          test "$actual" = "6089a8e3b4ee1243e865438d99d1fd8723dbdc14"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -113,6 +113,13 @@ jobs:
               for factor in (1.4,1.6,2.0):
                   e=calc_der(weight,"ADULT",custom_factor=factor)
                   print("BATCH portion",weight,factor,e["der_kcal"],e["der_kcal"]/master["audit_1000kcal"]["actual_kcal_unrounded"],flush=True)
+          assert health()["ingredients_exists"] and health()["standards_exists"]
+          for stage in ("ADULT","PUPPY"):
+              for weight in (2,10,25,50):
+                  response=generate_recipe(RecipeRequest(weight_kg=weight,life_stage=stage,custom_factor=1.4 if stage=="ADULT" else 2.0))
+                  assert response["master_1000kcal"]["is_compliant"]
+                  assert response["master_1000kcal"]["audit"]["is_fully_compliant"]
+                  print("API PASS",stage,weight,response["energy"],response["daily_feeding_tip"],flush=True)
           PY
 
 # KAL retest after ingredient update
@@ -136,3 +143,5 @@ jobs:
 # Round 12 updated app hash bab774f7
 
 # Round 13 actual energy density regression
+
+# Round 14 updated app integration
