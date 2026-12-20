@@ -11,11 +11,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Verify exact input hashes
+        run: |
+          actual=$(git hash-object 'nrc_recipe_solver.py')
+          echo "nrc_recipe_solver.py $actual"
+          test "$actual" = "71d50687ae27144801ec79f68aa24a3053fb1004"
+          actual=$(git hash-object 'ingredients.xlsx')
+          echo "ingredients.xlsx $actual"
+          test "$actual" = "55a4919ebbd80afd29c4299a21c44eedbe5746d8"
+          actual=$(git hash-object 'NRC-2006-review-1.xlsx')
+          echo "NRC-2006-review-1.xlsx $actual"
+          test "$actual" = "3f6dfb7166f06927b3ad069004246b773187bb29"
+          actual=$(git hash-object 'app.py')
+          echo "app.py $actual"
+          test "$actual" = "71f80857d40f9d2f4475b7cf303ffeb3627f0373"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - name: Test original solver
+      - name: Test updated solver
         run: |
           python - <<'PY'
           from nrc_recipe_solver import load_locked_pool, load_nrc_standards, solve_master_1000kcal
@@ -61,3 +75,5 @@ jobs:
 # Retest role constraints d80c64c3
 
 # Retest updated role exclusions 34d26359596da62660c7e62f29c96b6f3feb40d8
+
+# Round 10 verified inputs
