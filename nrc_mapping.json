@@ -1,0 +1,3183 @@
+[
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "protein_g",
+    "name": "粗蛋白质",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 45,
+    "ai": null,
+    "ra_min": 56.3,
+    "sul_max": null,
+    "raw": [
+      45,
+      "—",
+      56.3,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋白质（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "arginine_g",
+    "name": "精氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.58,
+    "ai": null,
+    "ra_min": 1.98,
+    "sul_max": null,
+    "raw": [
+      1.58,
+      "—",
+      1.98,
+      "—"
+    ],
+    "page": 363,
+    "note": "随粗蛋白调整，见复核说明。",
+    "columns": [
+      "精氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "histidine_g",
+    "name": "组氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.78,
+    "ai": null,
+    "ra_min": 0.98,
+    "sul_max": null,
+    "raw": [
+      0.78,
+      "—",
+      0.98,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "组氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "isoleucine_g",
+    "name": "异亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.3,
+    "ai": null,
+    "ra_min": 1.63,
+    "sul_max": null,
+    "raw": [
+      1.3,
+      "—",
+      1.63,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "异亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "methionine_g",
+    "name": "蛋氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.7,
+    "ai": null,
+    "ra_min": 0.88,
+    "sul_max": null,
+    "raw": [
+      0.7,
+      "—",
+      0.88,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "methionine_cystine_g",
+    "name": "蛋氨酸＋胱氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.4,
+    "ai": null,
+    "ra_min": 1.75,
+    "sul_max": null,
+    "raw": [
+      1.4,
+      "—",
+      1.75,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）",
+      "胱氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "leucine_g",
+    "name": "亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 2.58,
+    "ai": null,
+    "ra_min": 3.22,
+    "sul_max": null,
+    "raw": [
+      2.58,
+      "—",
+      3.22,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "lysine_g",
+    "name": "赖氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.75,
+    "ai": null,
+    "ra_min": 2.2,
+    "sul_max": null,
+    "raw": [
+      1.75,
+      "—",
+      2.2,
+      ">5.0"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "赖氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "phenylalanine_g",
+    "name": "苯丙氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.3,
+    "ai": null,
+    "ra_min": 1.63,
+    "sul_max": null,
+    "raw": [
+      1.3,
+      "—",
+      1.63,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "苯丙氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "phenylalanine_tyrosine_g",
+    "name": "苯丙氨酸＋酪氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 2.6,
+    "ai": null,
+    "ra_min": 3.25,
+    "sul_max": null,
+    "raw": [
+      2.6,
+      "—",
+      3.25,
+      "—"
+    ],
+    "page": 363,
+    "note": "黑色被毛需要的酪氨酸另见脚注。",
+    "columns": [
+      "苯丙氨酸（g/100克）",
+      "酪氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "threonine_g",
+    "name": "苏氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.63,
+    "ai": null,
+    "ra_min": 2.03,
+    "sul_max": null,
+    "raw": [
+      1.63,
+      "—",
+      2.03,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "苏氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "tryptophan_g",
+    "name": "色氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.45,
+    "ai": null,
+    "ra_min": 0.58,
+    "sul_max": null,
+    "raw": [
+      0.45,
+      "—",
+      0.58,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "色氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "valine_g",
+    "name": "缬氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.35,
+    "ai": null,
+    "ra_min": 1.7,
+    "sul_max": null,
+    "raw": [
+      1.35,
+      "—",
+      1.7,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "缬氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "fat_g",
+    "name": "总脂肪",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 21.3,
+    "ra_min": 21.3,
+    "sul_max": 82.5,
+    "raw": [
+      "—",
+      21.3,
+      21.3,
+      82.5
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "总脂肪（粗脂肪）（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "linoleic_18_2_g",
+    "name": "亚油酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 3,
+    "ra_min": 3.3,
+    "sul_max": 16.3,
+    "raw": [
+      "—",
+      3,
+      3.3,
+      16.3
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "多不饱和脂肪酸 18:2（g/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "18:2 总量不能直接等同亚油酸",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "ala_g",
+    "name": "α-亚麻酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.18,
+    "ra_min": 0.2,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.18,
+      0.2,
+      "—"
+    ],
+    "page": 364,
+    "note": "亚油酸/α-亚麻酸 2.6–16，与总 Ω6/Ω3 分开。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "18:3 总量不能直接等同ALA",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "ara_g",
+    "name": "花生四烯酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.08,
+    "ra_min": 0.08,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.08,
+      0.08,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "20:4 未明确异构体",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "epa_dha_g",
+    "name": "EPA＋DHA",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.13,
+    "ra_min": 0.13,
+    "sul_max": 2.8,
+    "raw": [
+      "—",
+      0.13,
+      0.13,
+      2.8
+    ],
+    "page": 364,
+    "note": "EPA 占两者合计不超过 60%。",
+    "columns": [
+      "多不饱和脂肪酸 20:5 n-3 (EPA)（g/100克）",
+      "多不饱和脂肪酸 22:6 n-3 (DHA)（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "calcium_mg",
+    "name": "钙",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": 2000,
+    "ai": null,
+    "ra_min": 3000,
+    "sul_max": 4500.0,
+    "raw": [
+      2,
+      "—",
+      3,
+      4.5
+    ],
+    "page": 364,
+    "note": "预计成年理想体重 >25 kg，至14周另核对每日不低于 0.54 g/kg 当前体重。",
+    "columns": [
+      "钙（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "phosphorus_mg",
+    "name": "磷",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 2500.0,
+    "ra_min": null,
+    "sul_max": null,
+    "raw": [
+      "—",
+      2.5,
+      "—",
+      "—"
+    ],
+    "page": 364,
+    "note": "采用正文 AI，RA 栏错位待核。",
+    "columns": [
+      "磷（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "magnesium_mg",
+    "name": "镁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 45,
+    "ai": null,
+    "ra_min": 100,
+    "sul_max": null,
+    "raw": [
+      45,
+      "—",
+      100,
+      "—"
+    ],
+    "page": 364,
+    "note": "RA 依据第160页正文，扫描表疑似上移一行。",
+    "columns": [
+      "镁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "sodium_mg",
+    "name": "钠",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 550,
+    "ra_min": 550,
+    "sul_max": null,
+    "raw": [
+      "—",
+      550,
+      550,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "钠（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "potassium_mg",
+    "name": "钾",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1100.0,
+    "ra_min": 1100.0,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.1,
+      1.1,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "钾（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "chloride_mg",
+    "name": "氯",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 720,
+    "ra_min": 720,
+    "sul_max": null,
+    "raw": [
+      "—",
+      720,
+      720,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "缺氯字段",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "iron_mg",
+    "name": "铁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 18,
+    "ai": null,
+    "ra_min": 22,
+    "sul_max": null,
+    "raw": [
+      18,
+      "—",
+      22,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "铁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "copper_mg",
+    "name": "铜",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 2.7,
+    "ra_min": 2.7,
+    "sul_max": null,
+    "raw": [
+      "—",
+      2.7,
+      2.7,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "铜（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "zinc_mg",
+    "name": "锌",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 10,
+    "ai": null,
+    "ra_min": 25,
+    "sul_max": null,
+    "raw": [
+      10,
+      "—",
+      25,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "锌（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "manganese_mg",
+    "name": "锰",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.4,
+    "ra_min": 1.4,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.4,
+      1.4,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "锰（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "selenium_ug",
+    "name": "硒",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": 52.5,
+    "ai": null,
+    "ra_min": 87.5,
+    "sul_max": null,
+    "raw": [
+      52.5,
+      "—",
+      87.5,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "硒（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "iodine_ug",
+    "name": "碘",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 220,
+    "ra_min": 220,
+    "sul_max": null,
+    "raw": [
+      "—",
+      220,
+      220,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "碘（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_a_re_ug",
+    "name": "维生素A",
+    "source_unit": "RE",
+    "unit": "RE",
+    "mr": null,
+    "ai": 303,
+    "ra_min": 379,
+    "sul_max": 3750,
+    "raw": [
+      "—",
+      303,
+      379,
+      3750
+    ],
+    "page": 364,
+    "note": "上限单位为 μg 视黄醇，其他列为 RE",
+    "columns": [
+      "视黄醇（µg/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "RA为RE，SUL为视黄醇，分开核算",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_d3_ug",
+    "name": "维生素D₃",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 2.75,
+    "ra_min": 3.4,
+    "sul_max": 20,
+    "raw": [
+      "—",
+      2.75,
+      3.4,
+      20
+    ],
+    "page": 365,
+    "note": "胆钙化醇 1 μg = 40 IU，核对食材 D 的形式。",
+    "columns": [
+      "维生素D3（胆钙化醇）（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_e_mg",
+    "name": "维生素E",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 6,
+    "ra_min": 7.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      6,
+      7.5,
+      "—"
+    ],
+    "page": 365,
+    "note": "α-生育酚，高 PUFA 时另核算。",
+    "columns": [
+      "维生素E（α-生育酚）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_k_mg",
+    "name": "维生素K",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.33,
+    "ra_min": 0.41,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.33,
+      0.41,
+      "—"
+    ],
+    "page": 365,
+    "note": "原表以甲萘醌表示。K1 记录不能直接判定等效。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "甲萘醌等效未确认",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b1_mg",
+    "name": "维生素B1",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.27,
+    "ra_min": 0.34,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.27,
+      0.34,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B1（硫胺素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b2_mg",
+    "name": "维生素B2",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.05,
+    "ra_min": 1.32,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.05,
+      1.32,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B2（核黄素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b6_mg",
+    "name": "维生素B6",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.3,
+    "ra_min": 0.375,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.3,
+      0.375,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B6（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b3_mg",
+    "name": "烟酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3.4,
+    "ra_min": 4.25,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3.4,
+      4.25,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B3（烟酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b5_mg",
+    "name": "泛酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3,
+    "ra_min": 3.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3,
+      3.75,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B5（泛酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "vit_b12_ug",
+    "name": "维生素B12",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 7,
+    "ra_min": 8.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      7,
+      8.75,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B12（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "folate_ug",
+    "name": "叶酸",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 54,
+    "ra_min": 68,
+    "sul_max": null,
+    "raw": [
+      "—",
+      54,
+      68,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "总叶酸（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "biotin_ug",
+    "name": "生物素",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": null,
+    "ra_min": null,
+    "sul_max": null,
+    "raw": [
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    "page": 365,
+    "note": "未列定量值，需考虑生蛋清中抗生物素蛋白。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "无定量标准",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_4_14W",
+    "nutrient_key": "choline_mg",
+    "name": "胆碱",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 340,
+    "ra_min": 425,
+    "sul_max": null,
+    "raw": [
+      "—",
+      340,
+      425,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "总胆碱（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "protein_g",
+    "name": "粗蛋白质",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 35,
+    "ai": null,
+    "ra_min": 43.8,
+    "sul_max": null,
+    "raw": [
+      35,
+      "—",
+      43.8,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋白质（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "arginine_g",
+    "name": "精氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.33,
+    "ai": null,
+    "ra_min": 1.65,
+    "sul_max": null,
+    "raw": [
+      1.33,
+      "—",
+      1.65,
+      "—"
+    ],
+    "page": 363,
+    "note": "随粗蛋白调整，见复核说明。",
+    "columns": [
+      "精氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "histidine_g",
+    "name": "组氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.5,
+    "ai": null,
+    "ra_min": 0.63,
+    "sul_max": null,
+    "raw": [
+      0.5,
+      "—",
+      0.63,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "组氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "isoleucine_g",
+    "name": "异亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1,
+    "ai": null,
+    "ra_min": 1.25,
+    "sul_max": null,
+    "raw": [
+      1,
+      "—",
+      1.25,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "异亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "methionine_g",
+    "name": "蛋氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.53,
+    "ai": null,
+    "ra_min": 0.65,
+    "sul_max": null,
+    "raw": [
+      0.53,
+      "—",
+      0.65,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "methionine_cystine_g",
+    "name": "蛋氨酸＋胱氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.05,
+    "ai": null,
+    "ra_min": 1.33,
+    "sul_max": null,
+    "raw": [
+      1.05,
+      "—",
+      1.33,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）",
+      "胱氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "leucine_g",
+    "name": "亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.63,
+    "ai": null,
+    "ra_min": 2.05,
+    "sul_max": null,
+    "raw": [
+      1.63,
+      "—",
+      2.05,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "lysine_g",
+    "name": "赖氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.4,
+    "ai": null,
+    "ra_min": 1.75,
+    "sul_max": null,
+    "raw": [
+      1.4,
+      "—",
+      1.75,
+      ">5.0"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "赖氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "phenylalanine_g",
+    "name": "苯丙氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1,
+    "ai": null,
+    "ra_min": 1.25,
+    "sul_max": null,
+    "raw": [
+      1,
+      "—",
+      1.25,
+      "—"
+    ],
+    "page": 363,
+    "note": null,
+    "columns": [
+      "苯丙氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "phenylalanine_tyrosine_g",
+    "name": "苯丙氨酸＋酪氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 2,
+    "ai": null,
+    "ra_min": 2.5,
+    "sul_max": null,
+    "raw": [
+      2,
+      "—",
+      2.5,
+      "—"
+    ],
+    "page": 364,
+    "note": "黑色被毛需要的酪氨酸另见脚注。",
+    "columns": [
+      "苯丙氨酸（g/100克）",
+      "酪氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "threonine_g",
+    "name": "苏氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.25,
+    "ai": null,
+    "ra_min": 1.58,
+    "sul_max": null,
+    "raw": [
+      1.25,
+      "—",
+      1.58,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "苏氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "tryptophan_g",
+    "name": "色氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.35,
+    "ai": null,
+    "ra_min": 0.45,
+    "sul_max": null,
+    "raw": [
+      0.35,
+      "—",
+      0.45,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "色氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "valine_g",
+    "name": "缬氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.13,
+    "ai": null,
+    "ra_min": 1.4,
+    "sul_max": null,
+    "raw": [
+      1.13,
+      "—",
+      1.4,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "缬氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "fat_g",
+    "name": "总脂肪",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 21.3,
+    "ra_min": 21.3,
+    "sul_max": 82.5,
+    "raw": [
+      "—",
+      21.3,
+      21.3,
+      82.5
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "总脂肪（粗脂肪）（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "linoleic_18_2_g",
+    "name": "亚油酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 3,
+    "ra_min": 3.3,
+    "sul_max": 16.3,
+    "raw": [
+      "—",
+      3,
+      3.3,
+      16.3
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "多不饱和脂肪酸 18:2（g/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "18:2 总量不能直接等同亚油酸",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "ala_g",
+    "name": "α-亚麻酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.18,
+    "ra_min": 0.2,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.18,
+      0.2,
+      "—"
+    ],
+    "page": 364,
+    "note": "亚油酸/α-亚麻酸 2.6–16，与总 Ω6/Ω3 分开。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "18:3 总量不能直接等同ALA",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "ara_g",
+    "name": "花生四烯酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.08,
+    "ra_min": 0.08,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.08,
+      0.08,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "20:4 未明确异构体",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "epa_dha_g",
+    "name": "EPA＋DHA",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.13,
+    "ra_min": 0.13,
+    "sul_max": 2.8,
+    "raw": [
+      "—",
+      0.13,
+      0.13,
+      2.8
+    ],
+    "page": 364,
+    "note": "EPA 占两者合计不超过 60%。",
+    "columns": [
+      "多不饱和脂肪酸 20:5 n-3 (EPA)（g/100克）",
+      "多不饱和脂肪酸 22:6 n-3 (DHA)（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "calcium_mg",
+    "name": "钙",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": 2000,
+    "ai": null,
+    "ra_min": 3000,
+    "sul_max": 4500.0,
+    "raw": [
+      2,
+      "—",
+      3,
+      4.5
+    ],
+    "page": 364,
+    "note": "预计成年理想体重 >25 kg，至14周另核对每日不低于 0.54 g/kg 当前体重。",
+    "columns": [
+      "钙（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "phosphorus_mg",
+    "name": "磷",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 2500.0,
+    "ra_min": null,
+    "sul_max": null,
+    "raw": [
+      "—",
+      2.5,
+      "—",
+      "—"
+    ],
+    "page": 364,
+    "note": "采用正文 AI，RA 栏错位待核。",
+    "columns": [
+      "磷（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "magnesium_mg",
+    "name": "镁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 45,
+    "ai": null,
+    "ra_min": 100,
+    "sul_max": null,
+    "raw": [
+      45,
+      "—",
+      100,
+      "—"
+    ],
+    "page": 364,
+    "note": "RA 依据第160页正文，扫描表疑似上移一行。",
+    "columns": [
+      "镁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "sodium_mg",
+    "name": "钠",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 550,
+    "ra_min": 550,
+    "sul_max": null,
+    "raw": [
+      "—",
+      550,
+      550,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "钠（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "potassium_mg",
+    "name": "钾",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1100.0,
+    "ra_min": 1100.0,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.1,
+      1.1,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "钾（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "chloride_mg",
+    "name": "氯",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 720,
+    "ra_min": 720,
+    "sul_max": null,
+    "raw": [
+      "—",
+      720,
+      720,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "缺氯字段",
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "iron_mg",
+    "name": "铁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 18,
+    "ai": null,
+    "ra_min": 22,
+    "sul_max": null,
+    "raw": [
+      18,
+      "—",
+      22,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "铁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "copper_mg",
+    "name": "铜",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 2.7,
+    "ra_min": 2.7,
+    "sul_max": null,
+    "raw": [
+      "—",
+      2.7,
+      2.7,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "铜（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "zinc_mg",
+    "name": "锌",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 10,
+    "ai": null,
+    "ra_min": 25,
+    "sul_max": null,
+    "raw": [
+      10,
+      "—",
+      25,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "锌（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "manganese_mg",
+    "name": "锰",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.4,
+    "ra_min": 1.4,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.4,
+      1.4,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "锰（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "selenium_ug",
+    "name": "硒",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": 52.5,
+    "ai": null,
+    "ra_min": 87.5,
+    "sul_max": null,
+    "raw": [
+      52.5,
+      "—",
+      87.5,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "硒（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "iodine_ug",
+    "name": "碘",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 220,
+    "ra_min": 220,
+    "sul_max": null,
+    "raw": [
+      "—",
+      220,
+      220,
+      "—"
+    ],
+    "page": 364,
+    "note": null,
+    "columns": [
+      "碘（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_a_re_ug",
+    "name": "维生素A",
+    "source_unit": "RE",
+    "unit": "RE",
+    "mr": null,
+    "ai": 303,
+    "ra_min": 379,
+    "sul_max": 3750,
+    "raw": [
+      "—",
+      303,
+      379,
+      3750
+    ],
+    "page": 364,
+    "note": "上限单位为 μg 视黄醇，其他列为 RE",
+    "columns": [
+      "视黄醇（µg/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "RA为RE，SUL为视黄醇，分开核算",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_d3_ug",
+    "name": "维生素D₃",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 2.75,
+    "ra_min": 3.4,
+    "sul_max": 20,
+    "raw": [
+      "—",
+      2.75,
+      3.4,
+      20
+    ],
+    "page": 365,
+    "note": "胆钙化醇 1 μg = 40 IU，核对食材 D 的形式。",
+    "columns": [
+      "维生素D3（胆钙化醇）（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_e_mg",
+    "name": "维生素E",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 6,
+    "ra_min": 7.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      6,
+      7.5,
+      "—"
+    ],
+    "page": 365,
+    "note": "α-生育酚，高 PUFA 时另核算。",
+    "columns": [
+      "维生素E（α-生育酚）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_k_mg",
+    "name": "维生素K",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.33,
+    "ra_min": 0.41,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.33,
+      0.41,
+      "—"
+    ],
+    "page": 365,
+    "note": "原表以甲萘醌表示。K1 记录不能直接判定等效。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "甲萘醌等效未确认",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b1_mg",
+    "name": "维生素B1",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.27,
+    "ra_min": 0.34,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.27,
+      0.34,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B1（硫胺素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b2_mg",
+    "name": "维生素B2",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.05,
+    "ra_min": 1.32,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.05,
+      1.32,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B2（核黄素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b6_mg",
+    "name": "维生素B6",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.3,
+    "ra_min": 0.375,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.3,
+      0.375,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B6（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b3_mg",
+    "name": "烟酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3.4,
+    "ra_min": 4.25,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3.4,
+      4.25,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B3（烟酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b5_mg",
+    "name": "泛酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3,
+    "ra_min": 3.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3,
+      3.75,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B5（泛酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "vit_b12_ug",
+    "name": "维生素B12",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 7,
+    "ra_min": 8.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      7,
+      8.75,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "维生素B12（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "folate_ug",
+    "name": "叶酸",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 54,
+    "ra_min": 68,
+    "sul_max": null,
+    "raw": [
+      "—",
+      54,
+      68,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "总叶酸（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "biotin_ug",
+    "name": "生物素",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": null,
+    "ra_min": null,
+    "sul_max": null,
+    "raw": [
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    "page": 365,
+    "note": "未列定量值，需考虑生蛋清中抗生物素蛋白。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "无定量标准",
+    "special_review": true
+  },
+  {
+    "stage": "PUPPY_OVER_14W",
+    "nutrient_key": "choline_mg",
+    "name": "胆碱",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 340,
+    "ra_min": 425,
+    "sul_max": null,
+    "raw": [
+      "—",
+      340,
+      425,
+      "—"
+    ],
+    "page": 365,
+    "note": null,
+    "columns": [
+      "总胆碱（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "protein_g",
+    "name": "粗蛋白质",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 20,
+    "ai": null,
+    "ra_min": 25,
+    "sul_max": null,
+    "raw": [
+      20,
+      "—",
+      25,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "蛋白质（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "arginine_g",
+    "name": "精氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.7,
+    "ai": null,
+    "ra_min": 0.88,
+    "sul_max": null,
+    "raw": [
+      0.7,
+      "—",
+      0.88,
+      "—"
+    ],
+    "page": 366,
+    "note": "随粗蛋白调整，见复核说明。",
+    "columns": [
+      "精氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "histidine_g",
+    "name": "组氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.37,
+    "ai": null,
+    "ra_min": 0.48,
+    "sul_max": null,
+    "raw": [
+      0.37,
+      "—",
+      0.48,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "组氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "isoleucine_g",
+    "name": "异亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.75,
+    "ai": null,
+    "ra_min": 0.95,
+    "sul_max": null,
+    "raw": [
+      0.75,
+      "—",
+      0.95,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "异亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "methionine_g",
+    "name": "蛋氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.65,
+    "ai": null,
+    "ra_min": 0.83,
+    "sul_max": null,
+    "raw": [
+      0.65,
+      "—",
+      0.83,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "methionine_cystine_g",
+    "name": "蛋氨酸＋胱氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.3,
+    "ai": null,
+    "ra_min": 1.63,
+    "sul_max": null,
+    "raw": [
+      1.3,
+      "—",
+      1.63,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "蛋氨酸（g/100克）",
+      "胱氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "leucine_g",
+    "name": "亮氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1,
+    "ai": null,
+    "ra_min": 1.7,
+    "sul_max": null,
+    "raw": [
+      1,
+      "—",
+      1.7,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "亮氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "lysine_g",
+    "name": "赖氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.7,
+    "ai": null,
+    "ra_min": 0.88,
+    "sul_max": null,
+    "raw": [
+      0.7,
+      "—",
+      0.88,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "赖氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "phenylalanine_g",
+    "name": "苯丙氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.9,
+    "ai": null,
+    "ra_min": 1.13,
+    "sul_max": null,
+    "raw": [
+      0.9,
+      "—",
+      1.13,
+      "—"
+    ],
+    "page": 366,
+    "note": null,
+    "columns": [
+      "苯丙氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "phenylalanine_tyrosine_g",
+    "name": "苯丙氨酸＋酪氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 1.48,
+    "ai": null,
+    "ra_min": 1.85,
+    "sul_max": null,
+    "raw": [
+      1.48,
+      "—",
+      1.85,
+      "—"
+    ],
+    "page": 367,
+    "note": "黑色被毛需要的酪氨酸另见脚注。",
+    "columns": [
+      "苯丙氨酸（g/100克）",
+      "酪氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "threonine_g",
+    "name": "苏氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.85,
+    "ai": null,
+    "ra_min": 1.08,
+    "sul_max": null,
+    "raw": [
+      0.85,
+      "—",
+      1.08,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "苏氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "tryptophan_g",
+    "name": "色氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.28,
+    "ai": null,
+    "ra_min": 0.35,
+    "sul_max": null,
+    "raw": [
+      0.28,
+      "—",
+      0.35,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "色氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "valine_g",
+    "name": "缬氨酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": 0.98,
+    "ai": null,
+    "ra_min": 1.23,
+    "sul_max": null,
+    "raw": [
+      0.98,
+      "—",
+      1.23,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "缬氨酸（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "fat_g",
+    "name": "总脂肪",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 10,
+    "ra_min": 13.8,
+    "sul_max": 82.5,
+    "raw": [
+      "—",
+      10,
+      13.8,
+      82.5
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "总脂肪（粗脂肪）（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "linoleic_18_2_g",
+    "name": "亚油酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 2.4,
+    "ra_min": 2.8,
+    "sul_max": 16.3,
+    "raw": [
+      "—",
+      2.4,
+      2.8,
+      16.3
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "多不饱和脂肪酸 18:2（g/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "18:2 总量不能直接等同亚油酸",
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "ala_g",
+    "name": "α-亚麻酸",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.09,
+    "ra_min": 0.11,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.09,
+      0.11,
+      "—"
+    ],
+    "page": 367,
+    "note": "亚油酸/α-亚麻酸 2.6–26，与总 Ω6/Ω3 分开。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "18:3 总量不能直接等同ALA",
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "epa_dha_g",
+    "name": "EPA＋DHA",
+    "source_unit": "g",
+    "unit": "g",
+    "mr": null,
+    "ai": 0.11,
+    "ra_min": 0.11,
+    "sul_max": 2.8,
+    "raw": [
+      "—",
+      0.11,
+      0.11,
+      2.8
+    ],
+    "page": 367,
+    "note": "EPA 占两者合计 50%–60%，DHA 占 40%–50%。",
+    "columns": [
+      "多不饱和脂肪酸 20:5 n-3 (EPA)（g/100克）",
+      "多不饱和脂肪酸 22:6 n-3 (DHA)（g/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "calcium_mg",
+    "name": "钙",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": 500.0,
+    "ai": null,
+    "ra_min": 1000,
+    "sul_max": null,
+    "raw": [
+      0.5,
+      "—",
+      1,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "钙（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "phosphorus_mg",
+    "name": "磷",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 750.0,
+    "ra_min": 750.0,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.75,
+      0.75,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "磷（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "magnesium_mg",
+    "name": "镁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 45,
+    "ai": null,
+    "ra_min": 150,
+    "sul_max": null,
+    "raw": [
+      45,
+      "—",
+      150,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "镁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "sodium_mg",
+    "name": "钠",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 75,
+    "ai": null,
+    "ra_min": 200,
+    "sul_max": null,
+    "raw": [
+      75,
+      "—",
+      200,
+      "—"
+    ],
+    "page": 367,
+    "note": "干物质列 >15，单位待核。",
+    "columns": [
+      "钠（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "potassium_mg",
+    "name": "钾",
+    "source_unit": "g",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1000,
+    "ra_min": 1000,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1,
+      1,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "钾（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "chloride_mg",
+    "name": "氯",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 300,
+    "ra_min": 300,
+    "sul_max": null,
+    "raw": [
+      "—",
+      300,
+      300,
+      "—"
+    ],
+    "page": 367,
+    "note": "干物质列 23.5，单位待核。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "缺氯字段",
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "iron_mg",
+    "name": "铁",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 7.5,
+    "ra_min": 7.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      7.5,
+      7.5,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "铁（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "copper_mg",
+    "name": "铜",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.5,
+    "ra_min": 1.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.5,
+      1.5,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "铜（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "zinc_mg",
+    "name": "锌",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 15,
+    "ra_min": 15,
+    "sul_max": null,
+    "raw": [
+      "—",
+      15,
+      15,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "锌（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "manganese_mg",
+    "name": "锰",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 1.2,
+    "ra_min": 1.2,
+    "sul_max": null,
+    "raw": [
+      "—",
+      1.2,
+      1.2,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "锰（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "selenium_ug",
+    "name": "硒",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 87.5,
+    "ra_min": 87.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      87.5,
+      87.5,
+      "—"
+    ],
+    "page": 367,
+    "note": null,
+    "columns": [
+      "硒（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "iodine_ug",
+    "name": "碘",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": 175,
+    "ai": null,
+    "ra_min": 220,
+    "sul_max": null,
+    "raw": [
+      175,
+      "—",
+      220,
+      "—"
+    ],
+    "page": 367,
+    "note": "干物质列 ≥4 mg/kg，不能直接作绝对上限。",
+    "columns": [
+      "碘（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_a_re_ug",
+    "name": "维生素A",
+    "source_unit": "RE",
+    "unit": "RE",
+    "mr": null,
+    "ai": 303,
+    "ra_min": 379,
+    "sul_max": 16000,
+    "raw": [
+      "—",
+      303,
+      379,
+      16000
+    ],
+    "page": 368,
+    "note": "上限单位为 μg 视黄醇，其他列为 RE",
+    "columns": [
+      "视黄醇（µg/100克）"
+    ],
+    "mapping_status": "review",
+    "mapping_note": "RA为RE，SUL为视黄醇，分开核算",
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_d3_ug",
+    "name": "维生素D₃",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 2.75,
+    "ra_min": 3.4,
+    "sul_max": 20,
+    "raw": [
+      "—",
+      2.75,
+      3.4,
+      20
+    ],
+    "page": 368,
+    "note": "胆钙化醇 1 μg = 40 IU，核对食材 D 的形式。",
+    "columns": [
+      "维生素D3（胆钙化醇）（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_e_mg",
+    "name": "维生素E",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 6,
+    "ra_min": 7.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      6,
+      7.5,
+      "—"
+    ],
+    "page": 368,
+    "note": "α-生育酚，高 PUFA 时另核算。",
+    "columns": [
+      "维生素E（α-生育酚）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_k_mg",
+    "name": "维生素K",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.33,
+    "ra_min": 0.41,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.33,
+      0.41,
+      "—"
+    ],
+    "page": 368,
+    "note": "原表以甲萘醌表示。K1 记录不能直接判定等效。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "甲萘醌等效未确认",
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b1_mg",
+    "name": "维生素B1",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.45,
+    "ra_min": 0.56,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.45,
+      0.56,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B1（硫胺素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b2_mg",
+    "name": "维生素B2",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": 1.05,
+    "ai": null,
+    "ra_min": 1.3,
+    "sul_max": null,
+    "raw": [
+      1.05,
+      "—",
+      1.3,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B2（核黄素）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b6_mg",
+    "name": "维生素B6",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 0.3,
+    "ra_min": 0.375,
+    "sul_max": null,
+    "raw": [
+      "—",
+      0.3,
+      0.375,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B6（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b3_mg",
+    "name": "烟酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3.4,
+    "ra_min": 4.25,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3.4,
+      4.25,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B3（烟酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b5_mg",
+    "name": "泛酸",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 3,
+    "ra_min": 3.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      3,
+      3.75,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B5（泛酸）（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "vit_b12_ug",
+    "name": "维生素B12",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 7,
+    "ra_min": 8.75,
+    "sul_max": null,
+    "raw": [
+      "—",
+      7,
+      8.75,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "维生素B12（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "folate_ug",
+    "name": "叶酸",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": 54,
+    "ra_min": 67.5,
+    "sul_max": null,
+    "raw": [
+      "—",
+      54,
+      67.5,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "总叶酸（µg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "biotin_ug",
+    "name": "生物素",
+    "source_unit": "μg",
+    "unit": "μg",
+    "mr": null,
+    "ai": null,
+    "ra_min": null,
+    "sul_max": null,
+    "raw": [
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    "page": 368,
+    "note": "未列定量值，需考虑生蛋清中抗生物素蛋白。",
+    "columns": [],
+    "mapping_status": "review",
+    "mapping_note": "无定量标准",
+    "special_review": true
+  },
+  {
+    "stage": "ADULT",
+    "nutrient_key": "choline_mg",
+    "name": "胆碱",
+    "source_unit": "mg",
+    "unit": "mg",
+    "mr": null,
+    "ai": 340,
+    "ra_min": 425,
+    "sul_max": null,
+    "raw": [
+      "—",
+      340,
+      425,
+      "—"
+    ],
+    "page": 368,
+    "note": null,
+    "columns": [
+      "总胆碱（mg/100克）"
+    ],
+    "mapping_status": "mapped",
+    "mapping_note": null,
+    "special_review": false
+  }
+]
