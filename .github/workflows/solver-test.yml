@@ -37,9 +37,14 @@ jobs:
           print("Sheets:", openpyxl.load_workbook("NRC-2006-review-1.xlsx", read_only=True).sheetnames)
           import pandas as pd
           df=pd.read_excel("ingredients.xlsx",sheet_name="生鲜营养数据库_锁定版")
+          from nrc_recipe_solver import NUTRIENT_COL_MAP
+          std=pd.read_excel("NRC-2006-review-1.xlsx",sheet_name="NRC2006_per1000kcal")
+          print("COVERAGE STANDARD ROWS",std.to_json(orient="records",force_ascii=False),flush=True)
+          print("COVERAGE INGREDIENT COLUMNS",[(str(k),int(df[k].notna().sum())) for k in df.columns],flush=True)
+          print("COVERAGE UNMAPPED",sorted(set(std["nutrient_key"].astype(str))-set(NUTRIENT_COL_MAP)),flush=True)
           iodine=df[df["role_group"]=="iodine_source"]
           print("IODINE limits",iodine[["id","min_g","max_g"]].to_dict("records"),flush=True)
-          assert not iodine.empty and (iodine["max_g"]<=0.05).all()
+          assert not iodine.empty and (iodine["max_g"]<=0.045).all()
           kal=df[df["id"].astype(str).str.contains("KAL",case=False)]
           print("KAL rows:",kal[["id","role_group","is_enabled","is_locked","suitable_puppy","min_g","max_g"]].to_dict("records"),flush=True)
           for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
@@ -52,7 +57,7 @@ jobs:
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
               iodine_items=[i for i in result["items"] if i["role_group"]=="iodine_source"]
               print("IODINE selected",stage,iodine_items,flush=True)
-              assert sum(i["grams"] for i in iodine_items)<=0.05+1e-9
+              assert sum(i["grams"] for i in iodine_items)<=0.045+1e-9
               audit=result["audit_1000kcal"]
               assert result["is_compliant"] == audit["is_fully_compliant"]
               for k,v in standards.items():
@@ -155,3 +160,5 @@ jobs:
 # Round 16 updated NRC, ingredients and solver
 
 # Round 17 iodine dose regression
+
+# Round 18 schema audit before solver changes
