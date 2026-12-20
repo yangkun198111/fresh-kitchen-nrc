@@ -1,0 +1,31 @@
+name: NRC solver smoke test
+on:
+  push:
+    paths:
+      - '.github/workflows/solver-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Test original solver
+        run: |
+          python - <<'PY'
+          from nrc_recipe_solver import load_locked_pool, load_nrc_standards, solve_master_1000kcal
+          import openpyxl
+          print("Sheets:", openpyxl.load_workbook("NRC-2006-review-1.xlsx", read_only=True).sheetnames)
+          for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
+              standards=load_nrc_standards("NRC-2006-review-1.xlsx",stage)
+              pool, groups=load_locked_pool("ingredients.xlsx",stage)
+              print(stage, "ingredients",len(pool),"standards",len(standards),flush=True)
+              assert pool and standards
+              result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
+              print(stage, "audit",result.get("audit_1000kcal"),flush=True)
+          PY
