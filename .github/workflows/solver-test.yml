@@ -33,6 +33,21 @@ jobs:
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
               print(stage, "KAL selected", [i for i in result.get("items",[]) if "KAL" in str(i)],flush=True)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
+              if stage == "PUPPY":
+                  print("DIAG status",result["status"],flush=True)
+                  keys=["calcium_mg","phosphorus_mg","zinc_mg","vit_d_ug"]
+                  pm={i["id"]:i for i in pool}
+                  for k in keys:
+                      actual=sum(it["grams"]*pm[it["id"]]["nutrients"][k]/100 for it in result["items"])
+                      ra=standards[k]["ra_min"]
+                      print("DIAG nutrient",k,dict(actual=actual,ra=ra,sul=standards[k]["sul_max"],gap=max(0,ra-actual),gap_pct=max(0,ra-actual)/ra*100),flush=True)
+                  for it in result["items"]:
+                      ing=pm[it["id"]]
+                      print("DIAG item",it,dict(min_g=ing["min_g"],max_g=ing["max_g"],contributions={k:it["grams"]*ing["nutrients"][k]/100 for k in keys}),flush=True)
+                  print("DIAG groups",groups,flush=True)
+                  for ing in pool:
+                      if any(ing["nutrients"][k]>0 for k in keys):
+                          print("DIAG candidate",ing["id"],ing["name"],ing["role_group"],ing["min_g"],ing["max_g"],{k:ing["nutrients"][k] for k in keys},flush=True)
           PY
 
 # KAL retest after ingredient update
