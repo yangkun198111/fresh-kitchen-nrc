@@ -21,7 +21,7 @@ jobs:
           test "$actual" = "4564d9ba2ac9ad486a2b9a74ecc7a124b800a5fd"
           actual=$(git hash-object 'NRC-2006-review-1.xlsx')
           echo "NRC-2006-review-1.xlsx $actual"
-          test "$actual" = "a255d0fd77f6441104b1bf5499bd3b6766e79173"
+          test "$actual" = "3920d1d77d16c951dd987ed71976fbb8f69fd4ab"
           actual=$(git hash-object 'app.py')
           echo "app.py $actual"
           test "$actual" = "75d03eec24f43347b9262a92d3e086cdf8cad9ce"
@@ -52,6 +52,8 @@ jobs:
               pool, groups=load_locked_pool("ingredients.xlsx",stage)
               print(stage, "ingredients",len(pool),"standards",len(standards),flush=True)
               assert pool and standards
+              assert len(standards)==(39 if stage=="ADULT" else 40), (stage,len(standards))
+              print("ROUND24 STANDARDS",stage,len(standards),flush=True)
               for ing in pool:
                   n=ing["nutrients"]
                   assert n["vit_k_ug"] == n["vit_k1_ug"] + n["vit_k2_ug"]
@@ -139,26 +141,9 @@ jobs:
                   assert response["master_1000kcal"]["is_compliant"]
                   assert response["master_1000kcal"]["audit"]["is_fully_compliant"]
                   print("API PASS",stage,weight,response["energy"],response["daily_feeding_tip"],flush=True)
-          # Round 20: temporary expanded standards, never overwrite source workbook
-          from copy import deepcopy
-          for stage, ratio in [("ADULT",(1.1,1.5)),("PUPPY",(1.1,1.4))]:
-              base=load_nrc_standards("NRC-2006-review-1.xlsx",stage)
-              expanded=deepcopy(base)
-              for key,adult,puppy in [["arginine_g",0.88,1.98],["histidine_g",0.48,0.98],["isoleucine_g",0.95,1.63],["leucine_g",1.7,3.22],["lysine_g",0.88,2.2],["methionine_g",0.83,0.88],["methionine_cystine_g",1.63,1.75],["phenylalanine_g",1.13,1.63],["phenylalanine_tyrosine_g",1.85,3.25],["threonine_g",1.08,2.03],["tryptophan_g",0.35,0.58],["valine_g",1.23,1.7],["potassium_mg",1000,1100],["epa_dha_g",0.11,0.13],["arachidonic_20_4_g",None,0.08],["vit_k_ug",410,410]]:
-                  ra=adult if stage=="ADULT" else puppy
-                  if ra is not None:
-                      expanded[key]={"ra_min":ra,"sul_max":2.8 if key=="epa_dha_g" else None,"name":key,"unit":"per1000kcal"}
-              expanded["linoleic_18_2_g"]["sul_max"]=16.3
-              pool,groups=load_locked_pool("ingredients.xlsx",stage)
-              result=solve_master_1000kcal(pool,expanded,groups,ca_p_range=ratio)
-              print("ROUND20 RESULT",stage,len(expanded),result,flush=True)
-              print("ROUND20 PASS",stage,result.get("is_compliant"),flush=True)
-          # Round 21 adult profiles: expanded master batch and daily scaling
+          # Round 24: workbook only, no temporary overrides
           profiles=[("Chihuahua",2,3,"medium",False,1.8),("Pomeranian",3.5,7,"low",True,1.0),("Poodle",5,5,"medium",True,1.6),("Bichon",7,6,"low",True,1.2),("Shiba",10,5,"medium",False,1.8),("Corgi",14,8,"low",True,1.0),("BorderCollie",18,5,"high",False,2.0),("Labrador",30,6,"medium",True,1.4),("GermanShepherd",38,4,"high",False,2.2),("GreatDane",65,5,"low",True,1.4)]
           adult=load_nrc_standards("NRC-2006-review-1.xlsx","ADULT")
-          for key,ra in [("arginine_g",.88),("histidine_g",.48),("isoleucine_g",.95),("leucine_g",1.7),("lysine_g",.88),("methionine_g",.83),("methionine_cystine_g",1.63),("phenylalanine_g",1.13),("phenylalanine_tyrosine_g",1.85),("threonine_g",1.08),("tryptophan_g",.35),("valine_g",1.23),("potassium_mg",1000),("epa_dha_g",.11),("vit_k_ug",410)]:
-              adult[key]={"ra_min":ra,"sul_max":2.8 if key=="epa_dha_g" else None,"name":key,"unit":"per1000kcal"}
-          adult["linoleic_18_2_g"]["sul_max"]=16.3
           pool,groups=load_locked_pool("ingredients.xlsx","ADULT")
           for name,weight,bcs,activity,neutered,factor in profiles:
               energy=calc_der(weight,"ADULT",custom_factor=factor)
@@ -185,7 +170,8 @@ jobs:
               response=generate_recipe(RecipeRequest(weight_kg=weight,life_stage=stage,custom_factor=factor))
               plan=response["audited_batch_plan"]
               assert plan["is_compliant"] and plan["audit"]["is_fully_compliant"]
-              print("ROUND23 API",stage,weight,response["standards_count"],plan["planned_days"],plan["audit"]["failed"],flush=True)
+              assert response["standards_count"]==(39 if stage=="ADULT" else 40)
+              print("ROUND24 API",stage,weight,response["standards_count"],plan["planned_days"],plan["audit"]["failed"],flush=True)
           for excluded in [["ING_004_FDC174046"],["ING_008_FDC175167"],["ING_072_EXT"]]:
               try:
                   response=generate_recipe(RecipeRequest(weight_kg=10,life_stage="ADULT",allergies=excluded))
