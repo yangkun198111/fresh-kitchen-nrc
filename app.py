@@ -26,12 +26,11 @@ from pydantic import BaseModel, Field
 
 from nrc_recipe_solver import (
     load_locked_pool,
-    NUTRIENT_COL_MAP,
+    load_nrc_standards,
     scale_recipe,
     solve_master_1000kcal,
 )
 
-from nrc_adapter import load_nrc_standards, read_nrc_rows
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -156,7 +155,7 @@ def generate_recipe(req: RecipeRequest):
     )
 
     try:
-        standards = load_nrc_standards(str(std_path), stage, NUTRIENT_COL_MAP)
+        standards = load_nrc_standards(str(std_path), stage)
         pool, group_limits = load_locked_pool(str(ing_path), stage, allergies=req.allergies)
         master = solve_master_1000kcal(
             pool=pool,
