@@ -35,14 +35,20 @@ BASE_DIR = Path(__file__).resolve().parent
 
 
 def resolve_data_paths() -> Tuple[Path, Path]:
-    """优先读取固定目录 data/，兼容本地同目录文件名"""
-    ing_primary = BASE_DIR / "data" / "ingredients" / "ingredients.xlsx"
-    ing_fallback = BASE_DIR / "原料库_求解器专用锁定版.xlsx"
-    std_primary = BASE_DIR / "data" / "standards" / "nrc_2006.xlsx"
-    std_fallback = BASE_DIR / "AAFCO_NRC_犬营养标准_per1000kcal.xlsx"
+    """按优先级自动解析原料库与 NRC 2006 标准文件路径（兼容 GitHub 根目录与 data/ 目录）"""
+    ing_candidates = [
+        BASE_DIR / "data" / "ingredients" / "ingredients.xlsx",
+        BASE_DIR / "ingredients.xlsx",
+        BASE_DIR / "原料库_求解器专用锁定版.xlsx",
+    ]
+    std_candidates = [
+        BASE_DIR / "data" / "standards" / "nrc_2006.xlsx",
+        BASE_DIR / "NRC-2006-review-1.xlsx",
+        BASE_DIR / "AAFCO_NRC_犬营养标准_per1000kcal.xlsx",
+    ]
 
-    ing_path = ing_primary if ing_primary.exists() else ing_fallback
-    std_path = std_primary if std_primary.exists() else std_fallback
+    ing_path = next((c for c in ing_candidates if c.exists()), ing_candidates[1])
+    std_path = next((c for c in std_candidates if c.exists()), std_candidates[1])
     return ing_path, std_path
 
 
@@ -174,6 +180,19 @@ def generate_recipe(req: RecipeRequest):
 
     if master["status"] not in ("OPTIMAL", "FEASIBLE") or not master["items"]:
         raise HTTPException(status_code=422, detail="当前过敏/约束条件下无可行配方，请检查排除食材列表。")
+
+    audit = master["audit_1000kcal"]
+    if (not master["is_compliant"]) or (not audit["is_fully_compliant"]):
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "error": "AUDIT_FAILED_BLOCKED",
+                "message": "配方未通过 NRC 2006 独立营养审计，已触发 503 安全拦截，禁止直接对外返回。",
+                "failed_checks": audit["failed"],
+                "gaps": master["gaps"],
+                "audit_summary": audit,
+            },
+        )
 
     actual_master_kcal = master["audit_1000kcal"]["total_kcal"]
     portions_per_day = energy["der_kcal"] / actual_master_kcal if actual_master_kcal > 0 else 0.0
