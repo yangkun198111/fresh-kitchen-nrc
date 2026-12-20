@@ -15,7 +15,7 @@ jobs:
         run: |
           actual=$(git hash-object 'nrc_recipe_solver.py')
           echo "nrc_recipe_solver.py $actual"
-          test "$actual" = "88726aee8c86174dcde3f7dcfbbbc7e1c72db243"
+          test "$actual" = "1b575d17bdfdaa771cc76147350093b533887613"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
           test "$actual" = "4564d9ba2ac9ad486a2b9a74ecc7a124b800a5fd"
@@ -24,7 +24,7 @@ jobs:
           test "$actual" = "3920d1d77d16c951dd987ed71976fbb8f69fd4ab"
           actual=$(git hash-object 'app.py')
           echo "app.py $actual"
-          test "$actual" = "75d03eec24f43347b9262a92d3e086cdf8cad9ce"
+          test "$actual" = "1a33a5d1bcb376038adf6733704da440563760ea"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -182,6 +182,14 @@ jobs:
               except HTTPException as e:
                   assert e.status_code in (422,503)
                   print("ROUND23 EXCLUSION BLOCKED",excluded,e.status_code,flush=True)
+          # Round25 boundary regression
+          for tolerance in (0.01,0.03,0.05):
+              response=generate_recipe(RecipeRequest(weight_kg=10,life_stage="ADULT",kcal_tolerance=tolerance))
+              plan=response["audited_batch_plan"]
+              assert 0 < plan["daily_fraction"] <= 1
+              target=response["energy"]["der_kcal"]*plan["planned_days"]
+              assert abs(plan["audit"]["actual_kcal_unrounded"]/target-1)<=tolerance+1e-9
+              print("ROUND25 TOLERANCE PASS",tolerance,flush=True)
           PY
 
 # KAL retest after ingredient update
