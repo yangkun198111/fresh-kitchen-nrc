@@ -15,7 +15,7 @@ jobs:
         run: |
           actual=$(git hash-object 'nrc_recipe_solver.py')
           echo "nrc_recipe_solver.py $actual"
-          test "$actual" = "7ed6958f8b0ce49cee398253abe797626f48253c"
+          test "$actual" = "88726aee8c86174dcde3f7dcfbbbc7e1c72db243"
           actual=$(git hash-object 'ingredients.xlsx')
           echo "ingredients.xlsx $actual"
           test "$actual" = "4564d9ba2ac9ad486a2b9a74ecc7a124b800a5fd"
@@ -170,6 +170,17 @@ jobs:
               audit=audit_nrc_recipe(scaled["items"],pool,der,adult)
               api=generate_recipe(RecipeRequest(weight_kg=weight,life_stage="ADULT",custom_factor=factor))
               print("ROUND21",dict(name=name,weight=weight,bcs=bcs,activity=activity,neutered=neutered,factor=factor,der=der,master_pass=master["is_compliant"],standards=len(adult),portion=der/kcal,days=kcal/der,daily_kcal=scaled["actual_kcal"],daily_pass=audit["is_fully_compliant"],daily_failed=audit["failed"],daily_iodine=[i for i in scaled["items"] if i["role_group"]=="iodine_source"],api_pass=api["master_1000kcal"]["is_compliant"]),flush=True)
+          from nrc_recipe_solver import plan_audited_batch
+          for name,weight,bcs,activity,neutered,factor in profiles:
+              der=calc_der(weight,"ADULT",custom_factor=factor)["der_kcal"]
+              master=solve_master_1000kcal(pool,adult,groups)
+              plan=plan_audited_batch(master,der,pool,adult)
+              print("ROUND22",name,plan,flush=True)
+              assert plan["is_compliant"], name
+              assert plan["audit"]["is_fully_compliant"]
+          blocked=plan_audited_batch(master,der,pool,{**adult,"calcium_mg":{**adult["calcium_mg"],"ra_min":1e9}})
+          assert not blocked["is_compliant"] and blocked["batch"] is None
+          print("ROUND22 NEGATIVE PASS",flush=True)
           PY
 
 # KAL retest after ingredient update
