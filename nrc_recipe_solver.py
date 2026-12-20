@@ -277,9 +277,9 @@ def solve_nrc_recipe(
             ct_lo.SetCoefficient(w[ing["id"]], ca - r_min * p)
             ct_hi.SetCoefficient(w[ing["id"]], ca - r_max * p)
 
-    # 8. O6 (18:2 + 20:4) : (EPA + DHA) = 3:1 ~ 5:1 线性约束（内部收紧 0.05 防舍入越界）
+    # 8. O6 (18:2 + 20:4) : (EPA + DHA) = 3:1 ~ 5:1 线性约束（内部收紧 0.10 防舍入越界）
     if o6_epadha_range is not None:
-        o_min, o_max = o6_epadha_range[0] + 0.05, o6_epadha_range[1] - 0.05
+        o_min, o_max = o6_epadha_range[0] + 0.10, o6_epadha_range[1] - 0.10
         o6_lo = solver.Constraint(0.0, solver.infinity())
         o6_hi = solver.Constraint(-solver.infinity(), 0.0)
         for ing in pool:
