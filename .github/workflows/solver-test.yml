@@ -31,7 +31,10 @@ jobs:
               print(stage, "ingredients",len(pool),"standards",len(standards),flush=True)
               assert pool and standards
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
+              print(stage, "KAL selected", [i for i in result.get("items",[]) if "KAL" in str(i)],flush=True)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
           PY
 
 # KAL retest after ingredient update
+
+# Updated workbook e5954112
