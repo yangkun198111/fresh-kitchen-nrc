@@ -33,3 +33,5 @@ jobs:
               result=solve_master_1000kcal(pool,standards,groups,ca_p_range=ratio)
               print(stage, "audit",result.get("audit_1000kcal"),flush=True)
           PY
+
+# KAL retest after ingredient update
